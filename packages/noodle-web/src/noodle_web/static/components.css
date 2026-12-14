@@ -751,6 +751,10 @@
 }
 
 .dashboard-toolbar > [hidden] { display: none; }
+/* Small on a mouse; a full 44px touch target on touch devices. */
+@media (pointer: coarse) {
+    .dashboard-toolbar np-button::part(button) { min-height: 44px; }
+}
 
 .dashboard-tray {
     margin-bottom: var(--np-space-12);
