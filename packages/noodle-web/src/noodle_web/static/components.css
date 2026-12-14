@@ -582,6 +582,7 @@
 }
 
 .project-report-header {
+    position: relative;
     margin-bottom: var(--np-space-32);
     padding-bottom: var(--np-space-20);
     border-bottom: 2px solid var(--np-border);
@@ -592,6 +593,7 @@
     font-weight: 700;
     color: var(--np-ink);
     margin: 0 0 var(--np-space-12) 0;
+    padding-right: 10rem; /* room for the dashboard toolbar */
 }
 
 .project-report-details {
@@ -738,11 +740,14 @@
 .dashboard-grid > [data-widget-hidden] { display: none !important; }
 .dashboard-grid > [data-widget-id="timeline"] { overflow-x: hidden; }
 
+/* Sits on the report title row, out of the flow, so the widgets start where
+   they would without it. */
 .dashboard-toolbar {
+    position: absolute;
+    top: 0;
+    right: 0;
     display: flex;
-    justify-content: flex-end;
     gap: var(--np-space-8);
-    margin-bottom: var(--np-space-8);
 }
 
 .dashboard-toolbar > [hidden] { display: none; }

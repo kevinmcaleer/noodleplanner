@@ -497,8 +497,9 @@ function refreshDashboardEditing() {
     const dev = currentDashboardDevice();
     const layout = currentDashboardLayout();
     if (btn) {
-        btn.textContent = dashboardState.editing ? 'Done' : 'Customise dashboard';
-        btn.setAttribute('variant', dashboardState.editing ? 'primary' : 'secondary');
+        const label = document.getElementById('dashboardCustomizeLabel');
+        if (label) label.textContent = dashboardState.editing ? 'Done' : 'Customise';
+        btn.setAttribute('variant', dashboardState.editing ? 'primary' : 'neutral');
         btn.setAttribute('aria-pressed', dashboardState.editing ? 'true' : 'false');
     }
     if (reset) reset.hidden = !dashboardState.editing;
