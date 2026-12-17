@@ -299,6 +299,13 @@
                             <div class="project-report-content np-fade-in" style="display: none;">
                                 <!-- Project Info Header -->
                                 <div class="project-report-header">
+                                    <div class="dashboard-toolbar" id="dashboardToolbar">
+                                        <np-button variant="neutral" size="small" id="dashboardResetBtn" hidden>Reset this layout</np-button>
+                                        <np-button variant="neutral" size="small" id="dashboardCustomizeBtn" aria-pressed="false" title="Move, resize, show or hide dashboard widgets">
+                                            <svg slot="icon" class="icon" aria-hidden="true"><use href="#icon-settings"/></svg>
+                                            <span id="dashboardCustomizeLabel">Customise</span>
+                                        </np-button>
+                                    </div>
                                     <h2 class="project-report-title" id="reportProjectTitle"><span class="ribbon-banner ribbon-banner--blue">Project Title</span></h2>
                                     <div class="project-report-details">
                                         <div class="project-report-detail" id="reportManagerDetail" style="display: none;">
@@ -329,10 +336,6 @@
                                      widget with a stable data-widget-id; dashboard-widgets.js shows,
                                      moves, resizes and hides them per device from the plan's `dashboard:`,
                                      `dashboard_tablet:` and `dashboard_phone:` front matter. -->
-                                <div class="dashboard-toolbar" id="dashboardToolbar">
-                                    <np-button variant="secondary" size="large" id="dashboardResetBtn" hidden>Reset this layout</np-button>
-                                    <np-button variant="secondary" size="large" id="dashboardCustomizeBtn" aria-pressed="false">Customise dashboard</np-button>
-                                </div>
                                 <div class="dashboard-tray" id="dashboardTray" hidden></div>
                                 <div class="dashboard-grid" id="dashboardWidgets">
                                     <div class="project-report-section" data-widget-id="timeline">

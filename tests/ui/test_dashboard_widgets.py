@@ -243,3 +243,19 @@ def test_the_phone_is_one_column_with_arrows_and_a_taller_button(phone, app_serv
     assert "\ndashboard:" not in text and "dashboard_tablet" not in text
     # nothing scrolls sideways
     assert phone.evaluate("() => document.documentElement.scrollWidth <= window.innerWidth")
+
+
+def test_customise_button_sits_on_the_title_row(page, app_server):
+    """The button lives in the report header, so it takes no row of its own and
+    the widgets are not pushed down."""
+    _open(page, app_server)
+    inside = page.evaluate(
+        "() => !!document.querySelector('.project-report-header #dashboardCustomizeBtn')")
+    assert inside
+    gap = page.evaluate(
+        """() => document.getElementById('dashboardWidgets').getBoundingClientRect().top
+                 - document.querySelector('.project-report-header').getBoundingClientRect().bottom""")
+    assert gap < 60, gap
+    assert page.inner_text("#dashboardCustomizeBtn").strip() == "Customise"
+    _customise(page)
+    assert page.inner_text("#dashboardCustomizeBtn").strip() == "Done"
